@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Car Price Predictor</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f4f8;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #1e3a8a;
+        }
+
+        p {
+            text-align: center;
+            color: #555;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #1d4ed8;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #dcfce7;
+            color: #166534;
+            text-align: center;
+            border-radius: 8px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Car Price Predictor</h1>
+
+        <p>Enter the details of your car to predict its selling price.</p>
+
+        <form action="/predict" method="post">
+
+            <div class="form-group">
+                <label>Present Price (Lakhs)</label>
+                <input type="number"
+                       step="any"
+                       min="0"
+                       name="Present_Price"
+                       placeholder="Enter Present Price"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label>Kilometers Driven</label>
+                <input type="number"
+                       step="any"
+                       min="0"
+                       name="Kms_Driven"
+                       placeholder="Enter Kilometers Driven"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label>Fuel Type</label>
+                <select name="Fuel_Type" required>
+                    <option value="">Select Fuel Type</option>
+                    <option value="0">Petrol</option>
+                    <option value="1">Diesel</option>
+                    <option value="2">CNG</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Seller Type</label>
+                <select name="Seller_Type" required>
+                    <option value="">Select Seller Type</option>
+                    <option value="0">Dealer</option>
+                    <option value="1">Individual</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Transmission</label>
+                <select name="Transmission" required>
+                    <option value="">Select Transmission Type</option>
+                    <option value="0">Manual</option>
+                    <option value="1">Automatic</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Number of Previous Owners</label>
+                <select name="Owner" required>
+                    <option value="">Select Owner</option>
+                    <option value="0">First Owner</option>
+                    <option value="1">Second Owner</option>
+                    <option value="2">Third Owner</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Age of Car (Years)</label>
+                <input type="number"
+                       step="any"
+                       min="0"
+                       name="Age"
+                       placeholder="Enter Car Age"
+                       required>
+            </div>
+
+            <button type="submit">Predict Car Price</button>
+
+        </form>
+
+    </div>
+
+</body>
+
+</html>
